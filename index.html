@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morcaryn – Handmade Clay Art</title>
+<meta name="description" content="Morcaryn: karya clay art handmade dan custom. Korek api, asbak, gantungan kunci, dan airdry clay.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000; --coal:#0e0e0e; --graphite:#2a2a2a; --ash:#8c8c8c; --fog:#e6e6e6; --pearl:#f5f5f5; --white:#fff;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:Jost,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;background:var(--pearl);color:var(--coal);line-height:1.7;font-size:1.05rem;letter-spacing:.01em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--ash);outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.05}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 2.5rem;color:var(--white);mix-blend-mode:difference}
+nav img{height:34px;width:auto;filter:invert(0)}
+nav ul{display:flex;gap:2.5rem;list-style:none;padding:0;font-size:.9rem;letter-spacing:.18em}
+nav a{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s}
+nav a:hover{border-color:currentColor}
+
+/* hero */
+.hero{min-height:100svh;background:radial-gradient(ellipse at 50% 40%,#232323 0%,var(--black) 70%);color:var(--white);display:grid;place-items:center;text-align:center;padding:6rem 1.5rem 4rem}
+.hero .wm{width:min(78vw,620px);margin:0 auto;animation:rise 2.2s ease-out both}
+.hero p{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,3vw,2rem);color:#cfcfcf;margin-top:2.2rem;animation:rise 2.2s .5s ease-out both}
+.hero .cue{display:inline-block;margin-top:3rem;font-size:.8rem;letter-spacing:.3em;color:var(--ash);animation:rise 2.2s 1s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* intro */
+.intro{max-width:46rem;margin:0 auto;padding:7rem 1.5rem 4rem;text-align:center}
+.intro h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:1.5rem}
+.intro p{color:var(--graphite)}
+
+/* koleksi */
+.collection{padding:2rem 1.5rem 7rem;max-width:1200px;margin:0 auto}
+.piece{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:center;padding:3.5rem 0}
+.piece:nth-child(even){grid-template-columns:.9fr 1.1fr}
+.piece:nth-child(even) .plate{order:2}
+.plate{background:var(--white);aspect-ratio:1;display:grid;place-items:center;overflow:hidden;box-shadow:0 30px 60px -35px rgba(0,0,0,.45)}
+.plate img{width:84%;height:84%;object-fit:contain;filter:grayscale(1) contrast(1.05);transition:filter .9s ease,transform 1.4s ease}
+.plate:hover img,.plate:focus-within img,.plate:active img{filter:none;transform:scale(1.04)}
+.piece h3{font-size:clamp(2rem,4vw,3rem);margin-bottom:1rem}
+.piece p{color:var(--graphite);max-width:26rem}
+.piece .tag{display:block;margin-top:1.6rem;font-size:.8rem;letter-spacing:.22em;color:var(--ash)}
+.hint{text-align:center;color:var(--ash);font-size:.9rem;font-style:italic;font-family:var(--serif);margin-top:-1rem;padding-bottom:1rem}
+
+.price{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.2rem);margin:-.2rem 0 1rem;color:var(--coal)}
+.price.ask{font-size:1.3rem;font-style:italic;color:var(--ash)}
+.order{display:inline-block;margin-top:1.6rem;padding:.7rem 2rem;border:1px solid var(--coal);font-size:.8rem;letter-spacing:.2em;transition:background .4s,color .4s}
+.order:hover{background:var(--coal);color:var(--white)}
+.piece .order+.tag{margin-top:1.4rem}
+
+/* soon */
+.soon{background:var(--coal);color:var(--white);padding:8rem 1.5rem}
+.soon .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.soon h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:1.5rem}
+.soon p{color:#b5b5b5;max-width:24rem}
+.soon ul{list-style:none;padding:0;margin-top:2rem;columns:2;color:var(--fog)}
+.soon li{padding:.45rem 0;border-bottom:1px solid var(--graphite);break-inside:avoid}
+.soon img{filter:invert(1) grayscale(1);border:1px solid var(--graphite)}
+
+/* custom */
+.custom{max-width:1100px;margin:0 auto;padding:8rem 1.5rem}
+.custom h2{font-size:clamp(2.2rem,5vw,3.8rem);text-align:center;margin-bottom:4rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:3rem;list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--ash);padding-top:1.4rem}
+.steps li::before{content:counter(s,upper-roman);font-family:var(--serif);font-size:1.8rem;color:var(--ash);display:block;margin-bottom:.6rem}
+.steps strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.5rem;margin-bottom:.4rem}
+.steps span{color:var(--graphite);font-size:.98rem}
+
+/* kontak */
+.contact{background:var(--black);color:var(--white);text-align:center;padding:9rem 1.5rem 7rem}
+.contact img{width:min(70vw,420px);margin:0 auto 3rem;opacity:.95}
+.contact h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:1rem}
+.contact p{color:#b5b5b5}
+.links{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;margin-top:2.5rem}
+.links a{padding:.9rem 2.4rem;border:1px solid var(--ash);letter-spacing:.18em;font-size:.85rem;transition:background .4s,color .4s}
+.links a:hover{background:var(--white);color:var(--black)}
+footer{background:var(--black);color:var(--ash);text-align:center;font-size:.8rem;letter-spacing:.15em;padding:0 1rem 2.5rem}
+
+@media(max-width:800px){
+  nav{padding:1rem 1.25rem}
+  nav ul{gap:1.1rem;font-size:.75rem;letter-spacing:.1em}
+  .piece,.piece:nth-child(even),.soon .in{grid-template-columns:1fr;gap:2rem}
+  .piece:nth-child(even) .plate{order:0}
+  .piece{padding:2rem 0}
+  .soon ul{columns:1}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" aria-label="Morcaryn beranda"><img src="img/logo.png" alt="Morcaryn" style="filter:invert(1)"></a>
+  <ul>
+    <li><a href="#koleksi">Koleksi</a></li>
+    <li><a href="#soon">Segera</a></li>
+    <li><a href="#custom">Custom</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <img class="wm" src="img/wordmark.png" alt="Morcaryn">
+    <p>Clay art, dibentuk dengan tangan.</p>
+    <a class="cue" href="#koleksi">LIHAT KOLEKSI</a>
+  </div>
+</header>
+
+<div class="intro">
+  <h2>Setiap karya dikerjakan satu per satu.</h2>
+  <p>Morcaryn membuat benda sehari-hari dari clay: dibentuk, dikeringkan, dicat, lalu dilapis finishing. Tidak ada dua yang persis sama, dan semuanya bisa dibuat custom sesuai ceritamu.</p>
+</div>
+
+<main class="collection" id="koleksi">
+  <p class="hint">Sentuh atau arahkan kursor ke karya untuk melihat warna aslinya.</p>
+
+  <article class="piece">
+    <a class="plate" href="#kontak" tabindex="0"><img src="img/korek-kuning.jpg" alt="Sepasang casing korek api kuning berwajah bibir pink" loading="lazy"></a>
+    <div><h3>Korek Muka Kuning</h3><div class="price">Rp34.999</div><p>Casing korek dengan karakter bibir pink dan gigi ompong, dilukis timbul dengan tangan.</p><a class="order" href="https://wa.me/6285710041923">PESAN</a><span class="tag">Clay · Custom tersedia</span></div>
+  </article>
+
+  <article class="piece">
+    <a class="plate" href="#kontak" tabindex="0"><img src="img/korek-joint.jpg" alt="Casing korek api hitam mengkilap dengan relief puntung rokok" loading="lazy"></a>
+    <div><h3>Korek Puntung</h3><div class="price">Rp34.999</div><p>Hitam mengkilap dengan relief puntung yang detailnya terasa nyata di tangan.</p><a class="order" href="https://wa.me/6285710041923">PESAN</a><span class="tag">Clay · Custom tersedia</span></div>
+  </article>
+
+  <article class="piece">
+    <a class="plate" href="#kontak" tabindex="0"><img src="img/asbak.jpg" alt="Asbak clay warna-warni bermotif mata dengan garis hitam timbul" loading="lazy"></a>
+    <div><h3>Asbak Mata</h3><div class="price">Rp74.999</div><p>Asbak dengan lapisan warna yang ramai dan satu mata di tengahnya yang selalu mengawasi.</p><a class="order" href="https://wa.me/6285710041923">PESAN</a><span class="tag">Clay · Custom tersedia</span></div>
+  </article>
+
+  <article class="piece">
+    <a class="plate" href="#kontak" tabindex="0"><img src="img/korek-ular.png" alt="Casing korek gradasi oranye ke pink dililit ular hitam" loading="lazy"></a>
+    <div><h3>Korek Ular</h3><div class="price">Rp34.999</div><p>Gradasi oranye ke pink yang dililit ular hitam pekat.</p><a class="order" href="https://wa.me/6285710041923">PESAN</a><span class="tag">Clay · Custom tersedia</span></div>
+  </article>
+
+  <article class="piece">
+    <a class="plate" href="#kontak" tabindex="0"><img src="img/gantungan-merah.png" alt="Gantungan kunci clay berwajah monster merah bergigi hijau neon" loading="lazy"></a>
+    <div><h3>Gantungan Monster</h3><div class="price ask">Tanya harga</div><p>Wajah monster merah dengan gigi hijau neon, siap digantung di kunci atau tas.</p><a class="order" href="https://wa.me/6285710041923">PESAN</a><span class="tag">Clay · Custom tersedia</span></div>
+  </article>
+
+  <article class="piece">
+    <a class="plate" href="#kontak" tabindex="0"><img src="img/korek-tanya.png" alt="Casing korek hitam dengan tanda tanya hijau neon" loading="lazy"></a>
+    <div><h3>Korek Tanda Tanya</h3><div class="price">Rp34.999</div><p>Permukaan hitam matte dengan satu tanda tanya hijau neon.</p><a class="order" href="https://wa.me/6285710041923">PESAN</a><span class="tag">Clay · Custom tersedia</span></div>
+  </article>
+</main>
+
+<section class="soon" id="soon">
+  <div class="in">
+    <div>
+      <h2>Segera hadir: airdry clay</h2>
+      <p>Lini baru dari airdry clay, dengan pilihan produk yang lebih luas.</p>
+      <ul>
+        <li>Diorama kanvas</li><li>Asbak</li><li>Pot bunga</li><li>Korek api</li><li>Tempat pensil</li><li>Kalung</li><li>Ganci</li>
+      </ul>
+    </div>
+    <img src="img/soon.jpg" alt="Poster daftar produk airdry clay yang akan rilis" loading="lazy">
+  </div>
+</section>
+
+<section class="custom" id="custom">
+  <h2>Pesan karya custom</h2>
+  <ol class="steps">
+    <li><strong>Ceritakan idemu</strong><span>Kirim karakter, logo, atau referensi gambar.</span></li>
+    <li><strong>Sepakati desain</strong><span>Ukuran, warna, dan harga dikonfirmasi lebih dulu.</span></li>
+    <li><strong>Dikerjakan tangan</strong><span>Dibentuk, dikeringkan, dicat, dan difinishing.</span></li>
+    <li><strong>Dikirim</strong><span>Dikemas rapi dan dikirim ke alamatmu.</span></li>
+  </ol>
+</section>
+
+<section class="contact" id="kontak">
+  <img src="img/wordmark.png" alt="Morcaryn">
+  <h2>Pesan atau tanya produk</h2>
+  <p>Hubungi langsung, kami balas secepatnya.</p>
+  <div class="links">
+    
+    <a href="https://wa.me/6285710041923">WHATSAPP</a>
+    <a href="https://www.instagram.com/morcaryn_">INSTAGRAM</a>
+  </div>
+</section>
+<footer>© 2026 MORCARYN · CRAFTED WITH LOVE AND CARE</footer>
+
+</body>
+</html>
